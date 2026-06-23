@@ -1,30 +1,25 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:boilerplate/app/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:boilerplate/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('shows login page before authentication', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const BoilerplateApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('手机号登录'), findsOneWidget);
+    expect(find.text('手机号'), findsOneWidget);
+    expect(find.text('验证码'), findsOneWidget);
+    expect(find.text('登录'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('validates required login fields', (WidgetTester tester) async {
+    await tester.pumpWidget(const BoilerplateApp());
+
+    await tester.tap(find.text('登录'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('请输入手机号'), findsOneWidget);
+    expect(find.text('请输入验证码'), findsOneWidget);
   });
 }
